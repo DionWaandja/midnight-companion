@@ -40,7 +40,8 @@ export function newYearTarget(year: number): number {
 
 export function deviceZone(): string {
   try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local time'
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
+    return zone ? zone.replace(/_/g, ' ') : 'Local time'
   } catch {
     return 'Local time'
   }
