@@ -23,6 +23,7 @@ interface AppContextValue {
   leavePartyMode: () => void
   celebration: { open: boolean }
   closeCelebration: () => void
+  reopenCelebration: () => void
   grapes: { active: boolean; index: number; total: number }
   eatGrape: () => void
   skipGrapes: () => void
@@ -151,6 +152,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setRehearsalEnd(null)
   }, [momentKey])
 
+  const reopenCelebration = useCallback(() => {
+    setDismissedKey(null)
+    setRehearsalEnd(null)
+  }, [])
+
   /* ---------- actions ---------- */
   const update = useCallback((recipe: (prev: AppState) => AppState) => setState(recipe), [])
 
@@ -174,13 +180,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const leavePartyMode = useCallback(() => setPartyMode(false), [])
 
-  const setMuted = useCallback(
-    (next: boolean) => {
-      if (!next) unlockAudio()
-      setState((prev) => ({ ...prev, settings: { ...prev.settings, muted: next } }))
-    },
-    [],
-  )
+  const setMuted = useCallback((next: boolean) => {
+    if (!next) unlockAudio()
+    setAudioMuted(next)
+    setState((prev) => ({ ...prev, settings: { ...prev.settings, muted: next } }))
+  }, [])
 
   const setTab = useCallback((next: TabId) => {
     setTabState(next)
@@ -227,6 +231,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       leavePartyMode,
       celebration: { open: celebrationOpen },
       closeCelebration,
+      reopenCelebration,
       grapes: { active: grapesActive, index: grapeIndex, total: GRAPE_COUNT },
       eatGrape,
       skipGrapes,
@@ -252,6 +257,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       leavePartyMode,
       celebrationOpen,
       closeCelebration,
+      reopenCelebration,
       grapesActive,
       grapeIndex,
       eatGrape,
