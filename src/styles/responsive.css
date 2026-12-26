@@ -1,0 +1,119 @@
+/* ---------- small screens ---------- */
+@media (max-width: 640px) {
+  .nav-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+  }
+  .item-actions {
+    width: 100%;
+  }
+  .panel-row,
+  .line-row {
+    align-items: flex-start;
+  }
+  .logo-none {
+    display: none;
+  }
+}
+@media (max-width: 359px) {
+  .cd-colon {
+    display: none;
+  }
+  .cd {
+    gap: 8px;
+  }
+  .poster-row {
+    flex-wrap: wrap;
+  }
+  .poster-label {
+    align-self: center;
+    margin: 10px 0 0;
+    padding-top: 0;
+    white-space: normal;
+    text-align: center;
+  }
+}
+@media (min-width: 1200px) {
+  .app {
+    padding-bottom: 128px;
+  }
+}
+
+/* Landscape phones: keep the whole poster inside one screen. */
+@media (orientation: landscape) and (max-height: 560px) {
+  .poster {
+    --num-size: clamp(2.8rem, min(24vw, 33svh), 12rem);
+    min-height: calc(100svh - 200px);
+    padding-bottom: 4px;
+  }
+  .poster.is-wide {
+    --num-size: clamp(2.4rem, min(19vw, 27svh), 9rem);
+  }
+  .poster-site {
+    display: none;
+  }
+  .poster-meta {
+    margin-top: 8px;
+  }
+  .poster-line {
+    margin-top: 2px;
+  }
+  .poster-actions {
+    margin-top: 4px;
+  }
+  .poster-detail {
+    margin-top: 2px;
+    padding-bottom: 14px;
+  }
+  .topbar {
+    min-height: 54px;
+  }
+  .screen {
+    padding-top: 4px;
+  }
+  .tab-head {
+    margin-bottom: 28px;
+  }
+  .tab-title {
+    font-size: clamp(2.1rem, 7.5vh, 3.2rem);
+  }
+  .app.is-rotating .poster {
+    --num-size: clamp(3.4rem, min(24vw, 46svh), 12rem);
+    min-height: 100svh;
+    padding-top: calc(18px + env(safe-area-inset-top));
+    padding-bottom: 92px;
+  }
+  .app.is-rotating .poster.is-wide {
+    --num-size: clamp(2.8rem, min(19vw, 38svh), 9rem);
+  }
+  .app.is-rotating .poster-label {
+    padding-top: calc(var(--num-size) * 0.12);
+  }
+  .app.is-rotating .poster-meta {
+    margin-top: clamp(12px, 3vh, 22px);
+  }
+  .app.is-rotating .poster-actions {
+    margin-top: clamp(8px, 2vh, 16px);
+  }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .confetti-layer {
+    display: none;
+  }
+  .sky-ball {
+    transition: none;
+  }
+  .wish-star {
+    opacity: 1;
+  }
+}
