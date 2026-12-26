@@ -4,7 +4,7 @@ import { newYearTarget } from './time'
 export const POSTER_WIDTH = 1080
 export const POSTER_HEIGHT = 1350
 
-const NUMBER_FONT = '"Bricolage Grotesque", "Inter", system-ui, sans-serif'
+const NUMBER_FONT = '"Instrument Serif", "Iowan Old Style", Georgia, "Times New Roman", serif'
 const TEXT_FONT = '"Inter", system-ui, sans-serif'
 
 interface Star {
@@ -83,64 +83,57 @@ export function drawPoster(canvas: HTMLCanvasElement, state: AppState): void {
   const H = POSTER_HEIGHT
   const year = state.reflect.capsule ? new Date(Date.now()).getFullYear() + 1 : new Date().getFullYear() + 1
 
-  // Background: deep navy into indigo.
+  // Background: near-black with a faint warm floor.
   const bg = ctx.createLinearGradient(0, 0, 0, H)
-  bg.addColorStop(0, '#070B1F')
-  bg.addColorStop(0.62, '#11153A')
-  bg.addColorStop(1, '#1B1F4A')
+  bg.addColorStop(0, '#0a0a0c')
+  bg.addColorStop(0.6, '#060606')
+  bg.addColorStop(1, '#12100c')
   ctx.fillStyle = bg
   ctx.fillRect(0, 0, W, H)
 
-  // Warm glow near the top, as if midnight light were approaching.
+  // Restrained champagne glow near the top, as if midnight light were approaching.
   const glow = ctx.createRadialGradient(W / 2, 170, 20, W / 2, 170, 620)
-  glow.addColorStop(0, 'rgba(239, 203, 122, 0.34)')
-  glow.addColorStop(0.5, 'rgba(239, 203, 122, 0.1)')
-  glow.addColorStop(1, 'rgba(239, 203, 122, 0)')
+  glow.addColorStop(0, 'rgba(205, 176, 125, 0.22)')
+  glow.addColorStop(0.5, 'rgba(205, 176, 125, 0.06)')
+  glow.addColorStop(1, 'rgba(205, 176, 125, 0)')
   ctx.fillStyle = glow
   ctx.fillRect(0, 0, W, H)
 
-  // Pink ember on the right.
-  const ember = ctx.createRadialGradient(930, 180, 0, 930, 180, 240)
-  ember.addColorStop(0, 'rgba(255, 93, 143, 0.28)')
-  ember.addColorStop(1, 'rgba(255, 93, 143, 0)')
-  ctx.fillStyle = ember
-  ctx.fillRect(600, 0, 480, 480)
-
   // Stars.
   for (const star of STAR_SPOTS) {
-    ctx.fillStyle = `rgba(247, 248, 252, ${star.a})`
+    ctx.fillStyle = `rgba(243, 239, 230, ${star.a})`
     drawStar(ctx, star.x, star.y, star.r * 2)
   }
 
-  // Gold ball.
+  // Champagne ball.
   const ball = ctx.createRadialGradient(W / 2 - 14, 136, 6, W / 2, 160, 54)
-  ball.addColorStop(0, '#FFF8E4')
-  ball.addColorStop(0.5, '#EFCB7A')
-  ball.addColorStop(1, '#B9822F')
+  ball.addColorStop(0, '#FBF3E2')
+  ball.addColorStop(0.5, '#CDB07D')
+  ball.addColorStop(1, '#8A6F42')
   ctx.save()
-  ctx.shadowColor = 'rgba(239, 203, 122, 0.85)'
-  ctx.shadowBlur = 70
+  ctx.shadowColor = 'rgba(205, 176, 125, 0.6)'
+  ctx.shadowBlur = 60
   ctx.fillStyle = ball
   ctx.beginPath()
-  ctx.arc(W / 2, 160, 44, 0, Math.PI * 2)
+  ctx.arc(W / 2, 160, 38, 0, Math.PI * 2)
   ctx.fill()
   ctx.restore()
 
   // Header.
   ctx.textAlign = 'center'
-  ctx.fillStyle = '#F7F8FC'
-  ctx.font = `800 168px ${NUMBER_FONT}`
-  ctx.fillText(String(year), W / 2, 372)
-  ctx.fillStyle = '#EFCB7A'
-  ctx.font = `600 30px ${TEXT_FONT}`
-  ctx.fillText('M Y   R E S O L U T I O N S', W / 2, 432)
+  ctx.fillStyle = '#F3EFE6'
+  ctx.font = `400 214px ${NUMBER_FONT}`
+  ctx.fillText(String(year), W / 2, 400)
+  ctx.fillStyle = '#CDB07D'
+  ctx.font = `500 26px ${TEXT_FONT}`
+  ctx.fillText('M Y   R E S O L U T I O N S', W / 2, 456)
 
   // Divider.
-  ctx.strokeStyle = 'rgba(239, 203, 122, 0.45)'
-  ctx.lineWidth = 2
+  ctx.strokeStyle = 'rgba(205, 176, 125, 0.7)'
+  ctx.lineWidth = 1.5
   ctx.beginPath()
-  ctx.moveTo(W / 2 - 70, 472)
-  ctx.lineTo(W / 2 + 70, 472)
+  ctx.moveTo(W / 2 - 40, 492)
+  ctx.lineTo(W / 2 + 40, 492)
   ctx.stroke()
 
   // Resolutions.
@@ -149,26 +142,26 @@ export function drawPoster(canvas: HTMLCanvasElement, state: AppState): void {
     const fallback = state.reflect.word.trim()
       ? `In ${year}, my word is “${state.reflect.word.trim()}”.`
       : `More joy, more calm, more of what matters in ${year}.`
-    ctx.fillStyle = 'rgba(247, 248, 252, 0.9)'
-    ctx.font = `500 44px ${TEXT_FONT}`
+    ctx.fillStyle = 'rgba(243, 239, 230, 0.9)'
+    ctx.font = `300 44px ${TEXT_FONT}`
     const lines = wrapLines(ctx, fallback, 840)
-    lines.forEach((line, index) => ctx.fillText(line, W / 2, 580 + index * 62))
+    lines.forEach((line, index) => ctx.fillText(line, W / 2, 600 + index * 62))
   } else {
     ctx.textAlign = 'left'
-    let y = 548
+    let y = 574
     for (const [index, resolution] of resolutions.entries()) {
-      ctx.fillStyle = '#EFCB7A'
-      ctx.font = `700 40px ${NUMBER_FONT}`
+      ctx.fillStyle = '#CDB07D'
+      ctx.font = `400 58px ${NUMBER_FONT}`
       const number = String(index + 1).padStart(2, '0')
-      ctx.fillText(number, 108, y)
-      ctx.fillStyle = '#F7F8FC'
-      ctx.font = `500 42px ${TEXT_FONT}`
-      const lines = wrapLines(ctx, resolution.text, 790)
+      ctx.fillText(number, 104, y)
+      ctx.fillStyle = '#F3EFE6'
+      ctx.font = `300 42px ${TEXT_FONT}`
+      const lines = wrapLines(ctx, resolution.text, 780)
       const shown = lines.slice(0, 3)
-      shown.forEach((line, lineIndex) => ctx.fillText(line, 184, y + lineIndex * 54))
+      shown.forEach((line, lineIndex) => ctx.fillText(line, 190, y + lineIndex * 54))
       const step = shown.length * 54
-      y += step + 46
-      if (y > 1130) break
+      y += step + 48
+      if (y > 1140) break
     }
   }
 
@@ -176,13 +169,13 @@ export function drawPoster(canvas: HTMLCanvasElement, state: AppState): void {
   ctx.textAlign = 'center'
   const name = state.name.trim()
   if (name) {
-    ctx.fillStyle = '#EFCB7A'
-    ctx.font = `600 40px ${NUMBER_FONT}`
-    ctx.fillText(`— ${name}`, W / 2, 1216)
+    ctx.fillStyle = '#CDB07D'
+    ctx.font = `italic 400 52px ${NUMBER_FONT}`
+    ctx.fillText(`— ${name}`, W / 2, 1222)
   }
-  ctx.fillStyle = 'rgba(247, 248, 252, 0.55)'
-  ctx.font = `500 24px ${TEXT_FONT}`
-  ctx.fillText(`MIDNIGHT COMPANION · ${year}`, W / 2, 1290)
+  ctx.fillStyle = 'rgba(243, 239, 230, 0.45)'
+  ctx.font = `400 22px ${TEXT_FONT}`
+  ctx.fillText(`MIDNIGHT COMPANION · ${year}`, W / 2, 1294)
 
   // Suppress the unused-variable warning for newYearTarget-free builds.
   void newYearTarget
