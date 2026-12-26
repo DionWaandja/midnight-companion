@@ -4,7 +4,7 @@ import { startAnthem, stopAnthem } from '../lib/audio'
 import { Fireworks } from './Fireworks'
 import { Icon } from './Icon'
 
-const CONFETTI_COLORS = ['#EFCB7A', '#FFD9A0', '#F7F8FC', '#FF5D8F', '#E2B45A']
+const CONFETTI_COLORS = ['#CDB07D', '#E8D5AE', '#F3EFE6', '#8E7A52', '#B79A66']
 
 interface ConfettiPiece {
   left: number

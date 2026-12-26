@@ -116,7 +116,7 @@ export function MidnightSky({ warmth, ballProgress, reducedMotion, paused }: Mid
       for (const star of stars) {
         const twinkle = 0.55 + 0.45 * Math.sin(star.phase)
         ctx.globalAlpha = (0.32 + 0.42 * warm) * twinkle + 0.08
-        ctx.fillStyle = star.tint < 0.72 ? '#F7F8FC' : star.tint < 0.9 ? '#EFCB7A' : '#FFB3C9'
+        ctx.fillStyle = star.tint < 0.78 ? '#F3EFE6' : star.tint < 0.95 ? '#CDB07D' : '#A9ADB9'
         ctx.beginPath()
         ctx.arc(star.x * w, star.y * h, star.r, 0, Math.PI * 2)
         ctx.fill()
@@ -132,8 +132,8 @@ export function MidnightSky({ warmth, ballProgress, reducedMotion, paused }: Mid
         const tailX = m.x - m.vx * 120
         const tailY = m.y - m.vy * 120
         const gradient = ctx.createLinearGradient(m.x, m.y, tailX, tailY)
-        gradient.addColorStop(0, `rgba(255, 246, 220, ${0.85 * a})`)
-        gradient.addColorStop(1, 'rgba(255, 246, 220, 0)')
+        gradient.addColorStop(0, `rgba(243, 239, 230, ${0.8 * a})`)
+        gradient.addColorStop(1, 'rgba(243, 239, 230, 0)')
         ctx.strokeStyle = gradient
         ctx.lineWidth = 1.6
         ctx.beginPath()

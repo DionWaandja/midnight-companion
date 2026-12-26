@@ -106,20 +106,20 @@ export function Sparkler({ onClose }: { onClose: () => void }) {
           ctx.beginPath()
           ctx.moveTo(last.x, last.y)
           ctx.lineTo(pointer.x, pointer.y)
-          ctx.strokeStyle = 'rgba(255, 214, 140, 0.5)'
+          ctx.strokeStyle = 'rgba(205, 176, 125, 0.45)'
           ctx.lineWidth = 10
           ctx.stroke()
           ctx.beginPath()
           ctx.moveTo(last.x, last.y)
           ctx.lineTo(pointer.x, pointer.y)
-          ctx.strokeStyle = 'rgba(255, 250, 235, 0.95)'
+          ctx.strokeStyle = 'rgba(251, 243, 226, 0.92)'
           ctx.lineWidth = 3
           ctx.stroke()
           const steps = Math.min(6, Math.max(1, Math.ceil(dist / 6)))
           for (let i = 0; i < steps; i += 1) emitSpark(last.x + (dx * i) / steps, last.y + (dy * i) / steps)
           const glow = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 26)
-          glow.addColorStop(0, 'rgba(255, 244, 214, 0.65)')
-          glow.addColorStop(1, 'rgba(255, 200, 120, 0)')
+          glow.addColorStop(0, 'rgba(243, 239, 230, 0.5)')
+          glow.addColorStop(1, 'rgba(205, 176, 125, 0)')
           ctx.fillStyle = glow
           ctx.beginPath()
           ctx.arc(pointer.x, pointer.y, 26, 0, Math.PI * 2)
@@ -137,7 +137,7 @@ export function Sparkler({ onClose }: { onClose: () => void }) {
         spark.x += spark.vx
         spark.y += spark.vy
         const alpha = Math.max(0, 1 - spark.life / spark.max)
-        ctx.fillStyle = spark.pink ? `rgba(255, 130, 170, ${alpha})` : `rgba(255, 214, 130, ${alpha})`
+        ctx.fillStyle = spark.pink ? `rgba(243, 239, 230, ${alpha})` : `rgba(205, 176, 125, ${alpha})`
         ctx.beginPath()
         ctx.arc(spark.x, spark.y, spark.size * (0.6 + alpha * 0.6), 0, Math.PI * 2)
         ctx.fill()

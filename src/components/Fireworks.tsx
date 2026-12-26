@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { playPop } from '../lib/audio'
 
-const COLORS = ['#EFCB7A', '#FF5D8F', '#F7F8FC', '#FFD9A0', '#9FB4FF']
+const COLORS = ['#CDB07D', '#E8D5AE', '#F3EFE6', '#B79A66', '#9BA3B8']
 
 interface Particle {
   x: number
@@ -207,7 +207,7 @@ export function Fireworks({ active, reducedMotion, intensity = 1 }: FireworksPro
         for (let i = rocket.tail.length - 1; i >= 0; i -= 1) ctx.lineTo(rocket.tail[i].x, rocket.tail[i].y)
         ctx.stroke()
         ctx.globalAlpha = 1
-        ctx.fillStyle = '#FFF6DC'
+        ctx.fillStyle = '#FBF3E2'
         ctx.beginPath()
         ctx.arc(rocket.x, rocket.y, 2.6 * s, 0, Math.PI * 2)
         ctx.fill()
