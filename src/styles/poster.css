@@ -1,0 +1,171 @@
+/* ---------- the countdown poster ---------- */
+.countdown-tab {
+  display: flex;
+  flex-direction: column;
+}
+.poster {
+  --num-size: clamp(5.4rem, min(49vw, 58svh), 25rem);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 250px);
+  padding-bottom: 34px;
+}
+.poster.is-wide {
+  --num-size: clamp(4rem, min(37vw, 46svh), 18rem);
+}
+.poster-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.poster-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 100%;
+}
+.poster-number {
+  display: flex;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--num-size);
+  line-height: 0.84;
+  letter-spacing: 0;
+  color: var(--ink-strong);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.poster-slot {
+  display: inline-flex;
+  justify-content: center;
+  width: 0.52em;
+  height: 1em;
+  overflow: hidden;
+}
+.poster-digit {
+  display: block;
+  line-height: 0.84;
+}
+.poster-number.is-minute {
+  color: #f7efe0;
+  text-shadow: 0 0 42px rgba(205, 176, 125, 0.35);
+}
+.poster-number.is-final {
+  color: var(--accent);
+  text-shadow: 0 0 50px rgba(205, 176, 125, 0.6);
+}
+.poster-label {
+  align-self: flex-start;
+  margin-left: clamp(6px, 1.6vw, 22px);
+  padding-top: calc(var(--num-size) * 0.13);
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: clamp(0.62rem, 1.5vw, 0.9rem);
+  letter-spacing: 0.3em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--ink-strong);
+  white-space: nowrap;
+  text-align: left;
+}
+.poster-label--above {
+  align-self: center;
+  margin: 0 0 clamp(6px, 1.6vh, 18px);
+  padding: 0;
+  color: var(--accent);
+  font-size: clamp(0.62rem, 1.4vw, 0.86rem);
+  letter-spacing: 0.34em;
+  white-space: normal;
+}
+.poster-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px clamp(12px, 3vw, 26px);
+  margin-top: clamp(16px, 3.4vh, 30px);
+  font-size: clamp(0.58rem, 1.25vw, 0.74rem);
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.poster-meta-line {
+  display: inline-block;
+  width: 1px;
+  height: 1.15em;
+  background: var(--line-strong);
+}
+.poster-line {
+  margin-top: clamp(8px, 1.8vh, 14px);
+  max-width: 44ch;
+  padding: 0 12px;
+  font-size: clamp(0.58rem, 1.2vw, 0.7rem);
+  letter-spacing: 0.24em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.poster-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px clamp(18px, 4vw, 42px);
+  margin-top: clamp(14px, 3vh, 28px);
+}
+.rehearsal-bar {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  gap: 10px;
+  margin: clamp(10px, 2vh, 18px) auto 0;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.poster-site {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: var(--faint);
+}
+.poster-detail {
+  margin-top: clamp(6px, 1.6vh, 14px);
+  padding-bottom: clamp(22px, 4vh, 40px);
+  text-align: center;
+}
+.poster-fine {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.poster-detail-text {
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+.countdown-extra + .countdown-extra {
+  margin-top: 0;
+}
+
