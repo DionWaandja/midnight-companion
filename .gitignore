@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.vercel
+*.log
+shots
+tsconfig.tsbuildinfo
+
+# Built by scripts/prepare-assets.mjs before dev and build:
+public/fonts/*.woff2
+public/fonts/LICENSE-*.txt
+public/icons/*.png
+
+# Versions are pinned exactly in package.json.
+package-lock.json
