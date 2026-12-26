@@ -1,5 +1,5 @@
 // Prepares the self-hosted assets that are built from packages instead of being committed:
-//   - the WOFF2 font files and their licenses (Bricolage Grotesque and Inter, SIL Open Font License)
+//   - the WOFF2 font files and their licenses (Instrument Serif and Inter, SIL Open Font License)
 //   - the PWA icons, rendered from public/icons/icon.svg with sharp
 // It runs automatically before `npm run dev` and `npm run build`.
 import { copyFile, mkdir, readFile } from 'node:fs/promises'
@@ -23,14 +23,15 @@ async function copyFromPackage(from, to) {
   return data
 }
 
-// Fonts: the Latin WOFF2 files from @fontsource-variable, served from our own /fonts path.
+// Fonts: the Latin WOFF2 files from Fontsource, served from our own /fonts path.
 const FONTS = [
-  ['@fontsource-variable/bricolage-grotesque', 'bricolage-grotesque-latin'],
-  ['@fontsource-variable/inter', 'inter-latin'],
+  ['@fontsource/instrument-serif', 'instrument-serif-latin-400-normal', 'instrument-serif-latin'],
+  ['@fontsource-variable/inter', 'inter-latin-wght-normal', 'inter-latin'],
 ]
-for (const [pkg, name] of FONTS) {
-  await copyFromPackage(`node_modules/${pkg}/files/${name}-wght-normal.woff2`, `public/fonts/${name}.woff2`)
-  await copyFromPackage(`node_modules/${pkg}/LICENSE`, `public/fonts/LICENSE-${pkg.split('/')[1]}.txt`)
+for (const [pkg, file, out] of FONTS) {
+  const name = pkg.split('/')[1]
+  await copyFromPackage(`node_modules/${pkg}/files/${file}.woff2`, `public/fonts/${out}.woff2`)
+  await copyFromPackage(`node_modules/${pkg}/LICENSE`, `public/fonts/LICENSE-${name}.txt`)
 }
 
 // Icons.

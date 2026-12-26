@@ -20,8 +20,8 @@ export default defineConfig({
         scope: '/',
         display: 'standalone',
         orientation: 'any',
-        theme_color: '#070B1F',
-        background_color: '#070B1F',
+        theme_color: '#060606',
+        background_color: '#060606',
         categories: ['lifestyle', 'entertainment'],
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
@@ -30,6 +30,8 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // New cache name for the editorial restyle: old caches are cleaned up on activation.
+        cacheId: 'midnight-companion-v2',
         globPatterns: ['**/*.{js,css,html,png,svg,woff2,webmanifest}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
