@@ -77,7 +77,8 @@ export function getClock(now: number, rehearsalEnd: number | null = null): Clock
   } else {
     const startOfYear = newYearTarget(year)
     const startOfNextYear = newYearTarget(year + 1)
-    if (now >= startOfYear) {
+    const endOfNewYearsDay = new Date(year, 0, 2, 0, 0, 0, 0).getTime()
+    if (now >= startOfYear && now < endOfNewYearsDay) {
       // 1 January: stay in celebration mode all day, even after a reload.
       targetYear = year
       target = startOfYear
